@@ -26,7 +26,7 @@ const VIEW_MOTION_PROPS = {
     duration: 0.5,
     ease: 'linear',
   },
-};
+} as const;
 
 export function ViewController() {
   const room = useRoomContext();
@@ -52,6 +52,7 @@ export function ViewController() {
           {...VIEW_MOTION_PROPS}
           startButtonText={appConfig.startButtonText}
           onStartCall={startSession}
+          appConfig={appConfig}
         />
       )}
       {/* Session view */}

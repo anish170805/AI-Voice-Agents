@@ -5,8 +5,6 @@ import { type ReceivedChatMessage } from '@livekit/components-react';
 import { ShimmerText } from '@/components/livekit/shimmer-text';
 import { cn } from '@/lib/utils';
 
-const MotionMessage = motion.create('p');
-
 const VIEW_MOTION_PROPS = {
   variants: {
     visible: {
@@ -29,7 +27,7 @@ const VIEW_MOTION_PROPS = {
   initial: 'hidden',
   animate: 'visible',
   exit: 'hidden',
-};
+} as const;
 
 interface PreConnectMessageProps {
   messages?: ReceivedChatMessage[];
@@ -40,15 +38,15 @@ export function PreConnectMessage({ className, messages = [] }: PreConnectMessag
   return (
     <AnimatePresence>
       {messages.length === 0 && (
-        <MotionMessage
+        <motion.p
           {...VIEW_MOTION_PROPS}
           aria-hidden={messages.length > 0}
           className={cn('pointer-events-none text-center', className)}
         >
           <ShimmerText className="text-sm font-semibold">
-            Agent is listening, ask it a question
+            Host is listening, show your talent
           </ShimmerText>
-        </MotionMessage>
+        </motion.p>
       )}
     </AnimatePresence>
   );
